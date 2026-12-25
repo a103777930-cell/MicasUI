@@ -1,0 +1,29 @@
+# Local settings and build caches
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.venv/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+~$*
+# Keep conversion inputs, outputs and test runs local
+*.docx
+*.xlsx
+*.pptx
+*.doc
+*.xls
+*.ppt
+*.zip
+*.pdf
+*.xlsm
+*.docm
+*.pptm
+*.log
+local/
+qa/
+!templates/Micas.docx
+!templates/Micas.xlsx
+!templates/Micas.pptx

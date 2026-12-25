@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MicasUI · Office 文档模板转换</title>
+<link rel="icon" href="data:,">
+<style>@@css@@</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 2 8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5Z"/><path d="m8.5 11.7 2.2 2.3 4.9-5"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.2 9a2.9 2.9 0 0 1 5.7.6c0 2.3-2.9 2.2-2.9 4M12 17h.01"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M4 14v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 15V3M7 10l5 5 5-5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><path d="M3 7h4m5 0h9M3 17h9m5 0h4"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></symbol>
+<symbol id="i-year" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7.5 3v4m9-4v4M3 10h18M8 14h1m3 0h1m3 0h.1M8 17h1m3 0h1"/></symbol>
+<symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+<symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5ZM14 3v6h5M8 13h8M8 17h5"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5 11-11"/></symbol>
+</defs></svg>
+<header><div class="wrap nav">
+ <div class="branding"><img src="data:image/png;base64,@@logo@@" alt="Micas Networks"><span></span><strong>Micas<span class="accent">UI</span></strong></div>
+ <div class="nav-right"><span class="safety"><svg><use href="#i-shield"/></svg>离线运行</span><button id="help" class="text-btn"><svg><use href="#i-help"/></svg>使用帮助</button></div>
+</div></header>
+<main class="wrap">
+ <div class="intro">
+  <div><h1>文档模板转换</h1><p>自动识别 Office 文件，套用对应的 Micas 公司模板。</p></div>
+  <div class="settings">
+   <label for="year">模板年份</label>
+   <div class="year-select"><svg><use href="#i-year"/></svg><select id="year" aria-label="模板年份"></select><svg class="down"><use href="#i-chevron"/></svg></div>
+   <input id="custom-year" aria-label="自定义年份" hidden maxlength="4" inputmode="numeric" placeholder="四位年份">
+  </div>
+ </div>
+ <div id="warning" hidden role="alert"></div>
+ <section id="work" aria-label="文件转换">
+  <input id="picker" type="file" accept=".pptx,.docx,.xlsx" multiple hidden>
+  <div class="drop" id="drop">
+   <div class="file-set" aria-hidden="true">
+    <div class="paper pptx"><b>P</b><i></i></div><div class="paper xlsx"><b>X</b><i></i></div><div class="paper docx"><b>W</b><i></i></div>
+   </div>
+   <div class="prompt"><h2 id="dropTitle">将文件拖到这里</h2><p id="dropText">支持 .pptx、.docx、.xlsx，可一次选择多份文件</p></div>
+   <button id="choose" class="primary"><svg><use href="#i-up"/></svg><span>选择文件</span></button>
+  </div>
+  <div id="jobs" hidden>
+    <div class="row top"><h2>文件列表 <span id="count"></span></h2><button class="text-btn" id="clear">清空列表</button></div>
+    <div id="queue"></div>
+    <div id="progress" hidden><div></div></div>
+    <div class="row summary"><div id="feedback" aria-live="polite"></div><button class="primary" id="convert">开始转换</button></div>
+  </div>
+ </section>
+ <div class="privacy"><svg><use href="#i-shield"/></svg>文件仅在本机处理，不上传，也不覆盖原文件</div>
+ <section id="catalog">
+  <div class="row cat-head"><h2>内置模板</h2><span>点击查看样式</span></div>
+  <div class="gallery">
+   <button data-ext="pptx" class="card pptx"><span class="thumb"><img alt="" src="data:image/png;base64,@@ppt@@"></span>
+    <span class="label"><strong>PowerPoint</strong><small>母版与幻灯片版式</small></span><svg><use href="#i-expand"/></svg></button>
+   <button data-ext="docx" class="card docx"><span class="thumb"><img alt="" src="data:image/png;base64,@@doc@@"></span>
+    <span class="label"><strong>Word</strong><small>封面、版权页与正文</small></span><svg><use href="#i-expand"/></svg></button>
+   <button data-ext="xlsx" class="card xlsx"><span class="thumb"><img alt="" src="data:image/png;base64,@@xls@@"></span>
+    <span class="label"><strong>Excel</strong><small>封面与修订记录</small></span><svg><use href="#i-expand"/></svg></button>
+  </div>
+ </section>
+</main>
+<footer class="wrap"><span>© <span id="now"></span> Micas Networks</span><span>MicasUI &nbsp; v1.0</span></footer>
+<dialog id="modal" aria-labelledby="dialog-title">
+ <div class="row modal-header"><h2 id="dialog-title"></h2><button class="icon-button" id="dismiss" aria-label="关闭"><svg><use href="#i-close"/></svg></button></div>
+ <div id="modal-body"></div>
+</dialog>
+<template id="helpText">
+ <div class="helptext">
+ <h3>如何转换</h3>
+ <p>用新版 Chrome 或 Edge 打开下载的 HTML。拖入文件，或点击“选择文件”。选好模板年份，点击“开始转换”。单份文件直接下载，多份会打包成 ZIP，也可逐个下载。</p>
+ <h3>年份与封面</h3>
+ <p>默认使用电脑当前年份。可选择其他年份或输入四位年份。只更新公司模板的年份标识，保留正文日期与历史记录。点击文件旁的设置按钮可调整封面信息或排版方式。</p>
+ <h3>转换范围</h3>
+ <p><b>PowerPoint</b>　匹配常用封面、单栏、双栏和致谢页，输出 16∶9。复杂图表、非标准尺寸、动画和原背景请在 PowerPoint 中复核。可选择保留原有内容布局。</p>
+ <p><b>Word</b>　增加封面与版权页，套用常用段落样式。如已有页眉或页脚，默认保留，可在设置里选择替换。若原文已有其他封面，请检查是否需要保留两份。</p>
+ <p><b>Excel</b>　插入带有修订记录的封面，新封面状态默认为 Draft，保密等级默认为 C，可在文件设置中更改。原表已叫 Cover 时使用其他表名。依赖工作表顺序的公式请复核。</p>
+ <h3>哪些文件可以用</h3>
+ <p>支持普通 .pptx、.docx 和 .xlsx，每份最多 120 MB，每批最多 30 份、合计 300 MB。旧格式、加密、含宏、数字签名及部分受保护文件请先在 Office 中另存可编辑副本。</p>
+ <p>请保留源文件，正式发布前检查分页、图文与公式。字体缺失可能影响显示。转换工具本身不联网，源文件内原有链接仍由 Office 处理。</p>
+ </div>
+</template>
+<noscript>请在浏览器中打开本地 HTML 文件，并允许 JavaScript 运行。</noscript>
+<script type="application/octet-stream" id="data-pptx">@@pptx@@</script>
+<script type="application/octet-stream" id="data-docx">@@docx@@</script>
+<script type="application/octet-stream" id="data-xlsx">@@xlsx@@</script>
+<script>
+(()=>{@@script@@
+})();
+</script>
+</body></html>
